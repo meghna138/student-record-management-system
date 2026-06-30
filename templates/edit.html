@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="page-header">
+  <div class="container">
+    <h1>Edit Student</h1>
+    <p>Update the details for <strong style="color:var(--gold2)">{{ student.name }}</strong></p>
+  </div>
+</div>
+
+<div class="container pb-5 fade-in">
+  <div class="card form-card">
+    <div class="card-header-bar">
+      <h2>Edit Details</h2>
+      <span style="font-size:0.8rem;color:var(--muted)">ID: {{ student.student_id }}</span>
+    </div>
+    <div style="padding:1.8rem">
+      <form method="POST">
+        <div class="mb-3">
+          <label class="form-label">Full Name *</label>
+          <input type="text" class="form-control" name="name"
+            value="{{ student.name }}" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Email Address *</label>
+          <input type="email" class="form-control" name="email"
+            value="{{ student.email }}" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Phone Number</label>
+          <input type="text" class="form-control" name="phone"
+            value="{{ student.phone }}" maxlength="15">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Department *</label>
+          <select class="form-select" name="dept_id" required>
+            <option value="">-- Select Department --</option>
+            {% for d in departments %}
+              <option value="{{ d.dept_id }}"
+                {{ 'selected' if d.dept_id == student.dept_id else '' }}>
+                {{ d.dept_name }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Year of Study *</label>
+          <select class="form-select" name="year" required>
+            {% for y in [1,2,3,4] %}
+              <option value="{{ y }}"
+                {{ 'selected' if y == student.year else '' }}>
+                {% if y==1 %}1st{% elif y==2 %}2nd{% elif y==3 %}3rd{% else %}4th{% endif %} Year
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Date of Birth</label>
+          <input type="date" class="form-control" name="dob"
+            value="{{ student.dob }}">
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-gold" style="padding:0.6rem 1.5rem">Update Student</button>
+          <a href="/" class="btn-outline-navy" style="padding:0.6rem 1.2rem">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

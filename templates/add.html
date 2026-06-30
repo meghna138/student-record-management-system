@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="page-header">
+  <div class="container">
+    <h1>Add New Student</h1>
+    <p>Fill in the details below to register a new student</p>
+  </div>
+</div>
+
+<div class="container pb-5 fade-in">
+  <div class="card form-card">
+    <div class="card-header-bar">
+      <h2>Student Details</h2>
+    </div>
+    <div style="padding:1.8rem">
+      <form method="POST">
+        <div class="mb-3">
+          <label class="form-label">Full Name *</label>
+          <input type="text" class="form-control" name="name" required placeholder="e.g. Rahul Kumar">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Email Address *</label>
+          <input type="email" class="form-control" name="email" required placeholder="student@example.com">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Phone Number</label>
+          <input type="text" class="form-control" name="phone" maxlength="15" placeholder="10-digit mobile number">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Department *</label>
+          <select class="form-select" name="dept_id" required>
+            <option value="">-- Select Department --</option>
+            {% for d in departments %}
+              <option value="{{ d.dept_id }}">{{ d.dept_name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Year of Study *</label>
+          <select class="form-select" name="year" required>
+            <option value="1">1st Year</option>
+            <option value="2">2nd Year</option>
+            <option value="3">3rd Year</option>
+            <option value="4">4th Year</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Date of Birth</label>
+          <input type="date" class="form-control" name="dob">
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-navy" style="padding:0.6rem 1.5rem">Add Student</button>
+          <a href="/" class="btn-outline-navy" style="padding:0.6rem 1.2rem">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

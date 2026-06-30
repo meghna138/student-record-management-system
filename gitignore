@@ -1,0 +1,18 @@
+# Database
+isbm.db
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Virtual Environment
+venv/
+env/
+.env
+
+# OS
+.DS_Store
+Thumbs.db

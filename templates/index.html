@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="page-header">
+  <div class="container">
+    <h1>Student Records</h1>
+    <p>ISBM College of Engineering &mdash; 2025-26</p>
+  </div>
+</div>
+
+<div class="container pb-5 fade-in">
+  <div class="card">
+    <div class="card-header-bar">
+      <h2>All Students</h2>
+      <div style="display:flex;gap:0.7rem;align-items:center;flex-wrap:wrap">
+        <!-- Search -->
+        <form class="search-form" action="/search" method="GET">
+          <input type="text" name="q" placeholder="Search by name or email…"
+            value="{{ search_query }}">
+          <button type="submit" class="btn-navy">Search</button>
+          {% if search_query %}
+            <a href="/" class="btn-outline-navy">Clear</a>
+          {% endif %}
+        </form>
+        <a href="/add" class="btn-gold">+ Add Student</a>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="isbm-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Department</th>
+            <th>Year</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if students %}
+            {% for s in students %}
+            <tr>
+              <td class="tbl-id">{{ s.student_id }}</td>
+              <td><strong>{{ s.name }}</strong></td>
+              <td>{{ s.email }}</td>
+              <td>{{ s.phone or '—' }}</td>
+              <td><span class="dept-badge">{{ s.dept_name or '—' }}</span></td>
+              <td>Year {{ s.year }}</td>
+              <td>
+                <div style="display:flex;gap:0.4rem;flex-wrap:wrap">
+                  <a href="/enrollments/{{ s.student_id }}" class="btn-teal">Courses</a>
+                  <a href="/edit/{{ s.student_id }}" class="btn-edit">Edit</a>
+                  <a href="/delete/{{ s.student_id }}" class="btn-red"
+                    onclick="return confirm('Delete this student? This cannot be undone.')">Delete</a>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          {% else %}
+            <tr><td colspan="7" class="empty-state">No students found.</td></tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="total-row">
+      Total: <strong>{{ students|length }}</strong> student(s)
+      {% if search_query %} &nbsp;matching "<em>{{ search_query }}</em>"{% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

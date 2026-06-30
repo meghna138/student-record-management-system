@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="page-header">
+  <div class="container">
+    <h1>Department Report</h1>
+    <p>Aggregate data using GROUP BY and HAVING clauses</p>
+  </div>
+</div>
+
+<div class="container pb-5 fade-in">
+
+  <!-- SUMMARY STRIP -->
+  <div style="display:flex;gap:1rem;margin-bottom:2rem;flex-wrap:wrap">
+    <div class="card" style="flex:1;min-width:160px;padding:1.2rem 1.5rem;text-align:center">
+      <div style="font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.07em">Departments</div>
+      <div style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--navy)">
+        {{ dept_stats|length }}
+      </div>
+    </div>
+    <div class="card" style="flex:1;min-width:160px;padding:1.2rem 1.5rem;text-align:center">
+      <div style="font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.07em">Total Students</div>
+      <div style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--navy)">
+        {{ dept_stats | sum(attribute='total_students') }}
+      </div>
+    </div>
+  </div>
+
+  <!-- DEPT CARDS -->
+  <div class="row g-3 mb-4">
+    {% for d in dept_stats %}
+    <div class="col-md-4">
+      <div class="dept-card">
+        <h5>{{ d.dept_name }}</h5>
+        <div class="dept-stat-num">{{ d.total_students }}</div>
+        <div class="dept-stat-label">Total Students</div>
+        <hr style="border-color:var(--border);margin:1rem 0">
+        <div style="font-size:0.85rem;color:var(--muted)">
+          Avg Year: <strong style="color:var(--navy)">
+            {{ "%.1f" | format(d.avg_year or 0) }}
+          </strong>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- TABLE VIEW -->
+  <div class="card">
+    <div class="card-header-bar">
+      <h2>Detailed Breakdown</h2>
+      <a href="/" class="btn-outline-navy">← Back to Home</a>
+    </div>
+    <div class="table-wrap">
+      <table class="isbm-table">
+        <thead>
+          <tr>
+            <th>Department</th>
+            <th>Total Students</th>
+            <th>Average Year</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for d in dept_stats %}
+          <tr>
+            <td><strong>{{ d.dept_name }}</strong></td>
+            <td>{{ d.total_students }}</td>
+            <td>{{ "%.1f" | format(d.avg_year or 0) }}</td>
+            <td>
+              {% if d.total_students == 0 %}
+                <span style="color:var(--muted);font-size:0.82rem">No students</span>
+              {% elif d.total_students < 3 %}
+                <span style="color:#d4880a;font-size:0.82rem">● Small</span>
+              {% else %}
+                <span style="color:var(--green);font-size:0.82rem">● Active</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
