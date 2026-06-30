@@ -1,7 +1,7 @@
 # Student Record Management System
 
 A web application to manage student records, built with Python and Flask.  
-Developed as a personal project by [Meghna Shinde](https://github.com/meghna138).
+Developed  by [Vaishnav sanap](https://github.com/vaishnavv-404).
 
 ---
 
